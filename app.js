@@ -35,7 +35,9 @@
       _subject:'New quote request - Edstrom website',_template:'table',_captcha:'false',_replyto:v('email'),_honey:''};
     fetch('https://formsubmit.co/ajax/office@edstromak.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
       .then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok||String(j.success)!=='true')throw new Error(j.message||('HTTP '+r.status));return j})})
-      .then(function(){say('ok','Thanks - we got your request and will contact you soon.');f.reset()})
+      .then(function(){say('ok','Thanks - we got your request and will contact you soon.');f.reset();
+        // GA4 lead conversion: only after FormSubmit confirms the request was accepted
+        try{if(typeof gtag==='function')gtag('event','generate_lead',{form_id:f.id||'qform',form_name:'quote_request',page_location:window.location.href})}catch(e){}})
       .catch(function(){say('err','Sorry, your request didn\'t go through. Please call us at <a href="tel:+19074880452">(907) 488-0452</a> or email <a href="mailto:office@edstromak.com">office@edstromak.com</a>.')})
       .then(function(){btn.disabled=false;btn.textContent=bl});
   });
