@@ -288,6 +288,7 @@ h1,h2,h3{font-family:var(--h);letter-spacing:-.02em;line-height:1.05;margin:0}
 .faq summary::after{content:"+";color:var(--red);font-size:1.5rem;line-height:1}
 .faq details[open] summary::after{content:"\2212"}
 .faq details p{margin:.8rem 0 0;color:var(--mut)}
+.faq details p a,.muted a{color:var(--red2);font-weight:700;border-bottom:1px solid rgba(195,20,27,.35)}
 .cta-row{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.8rem}
 .card-link{display:inline-block;margin:.8rem .85rem 0 0;font-weight:700;color:var(--red);font-size:.95rem}
 .card h3 a:hover{color:var(--red2)}
